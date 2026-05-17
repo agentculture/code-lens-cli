@@ -154,8 +154,14 @@ class _BfsState:
 
 
 def _profile_node(path: Path, opts: _ProfileOpts) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Return ``(node_extra, shallow_profile)`` for an internal node."""
-    p = profile_shallow(path)
+    """Return ``(node_extra, shallow_profile)`` for an internal node.
+
+    The cheap shallow profile stays offline (``basic=True``) so a connections
+    walk doesn't fan out to `gh api` / PyPI per node. When ``with_profile`` is
+    set the caller has opted into the heavier surface, so the inlined profile
+    keeps its default online behavior.
+    """
+    p = profile_shallow(path, basic=True)
     node_extra: dict[str, Any] = {"version": p.get("version", "")}
     if opts.with_profile:
         node_extra["profile"] = profile_deep(path) if opts.depth_profile == "deep" else p

@@ -25,7 +25,9 @@ import yaml
 from code_lens.repo.detect import resolve_name
 from code_lens.repo.manifest import read_pyproject
 
-_WORKFLOW_NAME_RE = re.compile(r"^name:\s*(.+?)\s*$", re.MULTILINE)
+# `[ \t]` rather than `\s` so the lazy capture can't backtrack across newlines
+# — bounds the matcher to a single line (addresses sonar:python:S5852).
+_WORKFLOW_NAME_RE = re.compile(r"^name:[ \t]*([^\r\n]*?)[ \t]*$", re.MULTILINE)
 _REMOTE_RE = re.compile(r"^(?:git@|https?://)([^:/]+)[:/](.+?)(?:\.git)?/?$")
 
 
@@ -508,11 +510,14 @@ def _classify_trigger(haystack: str) -> str | None:
 
 def _summarize_on_block(text: str) -> str:
     """Coarse classifier for the ``on:`` block in a workflow file."""
-    block_re = re.compile(r"^on:\s*\n((?:[ \t]+.*\n?)*)", re.MULTILINE)
+    # Use possessive-like behavior by separating the line + body classes;
+    # `[ \t]+[^\r\n]*\n` is unambiguous (no overlap between separators and
+    # content), removing the ambiguous-nested-quantifier flagged by Sonar.
+    block_re = re.compile(r"^on:[ \t]*\n((?:[ \t]+[^\r\n]*\n)*)", re.MULTILINE)
     m = block_re.search(text)
     if m:
         return _classify_trigger(m.group(0)) or "unknown"
-    inline_re = re.compile(r"^on:\s*(.+)$", re.MULTILINE)
+    inline_re = re.compile(r"^on:[ \t]*([^\r\n]+)$", re.MULTILINE)
     im = inline_re.search(text)
     if im:
         val = im.group(1).strip().lower()

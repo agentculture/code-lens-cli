@@ -53,7 +53,12 @@ def _profile_or_walk_error(
     Re-raises when ``strict`` is True.
     """
     try:
-        return profile_shallow(path)
+        # Workspace graph building must stay offline by default — Tier-2
+        # fields (github_state, pypi_state) trigger gh API and PyPI HTTPS
+        # per node and turn a multi-repo graph into a minutes-long network
+        # walk. Callers who want online enrichment should run `code-lens
+        # profile <path>` (without --basic) on a per-node basis.
+        return profile_shallow(path, basic=True)
     except CodeLensError as err:
         if strict:
             raise

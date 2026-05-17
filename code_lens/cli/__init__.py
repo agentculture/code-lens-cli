@@ -20,7 +20,7 @@ import argparse
 import sys
 
 from code_lens import __version__
-from code_lens.cli._errors import EXIT_USER_ERROR, CodeLensError
+from code_lens.cli._errors import EXIT_INTERNAL, EXIT_USER_ERROR, CodeLensError
 from code_lens.cli._output import emit_error
 
 
@@ -93,8 +93,10 @@ def _dispatch(args: argparse.Namespace) -> int:  # pylint: disable=duplicate-cod
         return err.code
     except Exception as err:  # noqa: BLE001  # pylint: disable=broad-exception-caught
         wrapped = CodeLensError(
-            code=EXIT_USER_ERROR,
+            code=EXIT_INTERNAL,
+            kind="bug",
             message=f"unexpected: {err.__class__.__name__}: {err}",
+            reason="An unhandled exception escaped a code_lens verb.",
             remediation="file a bug at https://github.com/agentculture/code-lens-cli/issues",
         )
         emit_error(wrapped, json_mode=json_mode)
