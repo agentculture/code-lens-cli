@@ -1,0 +1,3 @@
+agents:
+- suffix: code-lens-cli
+  backend: claude
