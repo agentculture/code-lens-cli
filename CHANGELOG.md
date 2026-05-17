@@ -5,18 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.1] - 2026-05-17
+## [0.10.0] - 2026-05-17
 
-### Fixed
-
-- EXIT_INTERNAL exit code in cli/__init__.py unexpected-exception wrapper (was EXIT_USER_ERROR; Qodo PR#4 bug 3).
-- code_lens.repo.graph and code_lens.repo.connections now call profile_shallow(basic=True) — workspace mapping stays offline (Qodo PR#4 bug 4).
-- Tighten two regexes in code_lens.repo.profile (workflow name + on-block) to remove the lazy/nested-quantifier backtracking patterns Sonar flagged (S5852).
-
-## [0.1.0] - 2026-05-17
-
-Initial release — bootstrap as an AgentCulture sibling and receive the
-`code-lookup` + `repo-map` handover from `agentculture/antoine`.
+First release published from `agentculture/code-lens-cli`. Picks up the
+version line above antoine's last dual-publish (`0.9.2`) so PyPI accepts
+this distribution as the new canonical home — antoine's dual-publish to
+`code-lens-cli` was turned off in antoine PR #24.
 
 ### Added
 
@@ -29,4 +23,10 @@ Initial release — bootstrap as an AgentCulture sibling and receive the
 - CI: `tests.yml` (pytest + coverage + SonarCloud + version-check), `publish.yml` (TestPyPI on PR via OIDC, PyPI on main push), `security-checks.yml` (weekly bandit + pylint).
 - `sonar-project.properties` keyed to `agentculture_code-lens-cli`.
 
-[0.1.0]: https://github.com/agentculture/code-lens-cli/releases/tag/v0.1.0
+### Fixed
+
+- `code_lens.cli._dispatch` wraps unexpected exceptions with `EXIT_INTERNAL` (kind=`bug`, with `reason`) instead of `EXIT_USER_ERROR` — matches the policy in `code_lens/repo/__main__.py` and the contract in `_errors.py` (Qodo PR #4 bug 3).
+- `code_lens.repo.graph._safe_profile` and `code_lens.repo.connections._profile_node` call `profile_shallow(basic=True)` — workspace mapping stays offline by default (Qodo PR #4 bug 4).
+- Tightened `_WORKFLOW_NAME_RE` and the `_summarize_on_block` regexes in `code_lens.repo.profile` to use `[ \t]` / `[^\r\n]` character classes that can't backtrack across newlines (SonarCloud `python:S5852`).
+
+[0.10.0]: https://github.com/agentculture/code-lens-cli/releases/tag/v0.10.0
