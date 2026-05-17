@@ -24,7 +24,7 @@ The two distributions compose; most agents will install both.
 
 ## Planned shape (per issue #2)
 
-```
+```text
 code-lens-cli/
 ├── pyproject.toml              # name = "code-lens-cli", hatchling backend, Python ≥3.12
 ├── code_lens/                  # Python package (rename of antoine.lookup + antoine.repo)
@@ -65,7 +65,7 @@ This repo must conform to the AgentCulture sibling contract before it can be cal
 | `sonarclaude` | SonarCloud API client. Needs `SONAR_TOKEN` + project keyed `code-lens-cli`. |
 | `version-bump` | Bumps semver in `pyproject.toml` + prepends Keep-a-Changelog entry. **Required on every PR** — CI `version-check` job fails if version matches `main`. |
 
-**Vendoring portability rule:** a vendored skill's scripts must not reach into another skill's directory, another repo, or `~/.claude/...` / `~/.config/...`. Helpers must live inside the same skill's `scripts/`. `steward doctor`'s `portability` + `skills-convention` checks enforce this; treat them as the acceptance test for vendoring.
+**Vendoring portability rule:** a vendored skill's scripts must not reach into another skill's directory, another repo, or any per-user dotfile under the home directory (the `dotclaude` / `dotconfig` trees outside the vendored-skill carve-outs). Helpers must live inside the same skill's `scripts/`. `steward doctor`'s `portability` + `skills-convention` checks enforce this; treat them as the acceptance test for vendoring.
 
 ## CI shape
 

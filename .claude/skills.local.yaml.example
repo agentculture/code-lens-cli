@@ -1,0 +1,15 @@
+# Per-machine local config for code-lens-cli skills.
+# Copy this file to .claude/skills.local.yaml and edit. The .yaml form is
+# git-ignored; this .yaml.example is the documented schema.
+
+# Where the Culture mesh server config lives. Used by `communicate`
+# mesh-message.sh to resolve the local IRC server (host, port, tls).
+culture_server_yaml: ~/.culture/server.yaml
+
+# Local checkouts of sibling repos. Used by skills that want to read the
+# state of a peer repo (steward doctor, communicate templates, etc.).
+# Relative paths are resolved from the repo root.
+sibling_projects:
+  - ../antoine
+  - ../steward
+  - ../afi-cli
