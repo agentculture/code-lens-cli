@@ -219,3 +219,6 @@ __marimo__/
 
 # Per-machine skills config (the .example is committed; the real .yaml is local-only)
 .claude/skills.local.yaml
+
+# agex local pr event log (runtime state, not source)
+.agex/
