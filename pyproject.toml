@@ -1,6 +1,6 @@
 [project]
 name = "code-lens-cli"
-version = "0.11.0"
+version = "0.12.0"
 description = "code-lens — 1-call inspection verbs (classify / grep / recent / profile) for agent skills."
 readme = "README.md"
 license = "MIT"
